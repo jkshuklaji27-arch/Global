@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Global Bites</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+           body { 
+            font-family: 'Poppins', sans-serif; 
+            margin: 0; 
+            padding: 0; 
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%); 
+            color: #333; 
+            line-height: 1.6; 
+            background-image: url('https://images.ctfassets.net/3s5io6mnxfqz/6ZImCEzx6UuvuKaAiZEDDN/50479ee4a0902deb4eb1bab720ce248a/image1.jpg'); 
+            background-attachment: fixed; 
+            background-size: cover; 
+            background-blend-mode: overlay; 
+        }
+        header { 
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); 
+            color: white; 
+            text-align: center; 
+            padding: 60px 20px; 
+            position: relative; 
+            overflow: hidden; 
+            animation: fadeIn 1s ease-in; 
+        }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+        header::before { 
+            content: ''; 
+            position: absolute; 
+            top: 0; 
+            left: 0; 
+            right: 0; 
+            bottom: 0; 
+            background: url('https://media.restless.co.uk/uploads/2022/01/9-authentic-and-easy-indian-recipes-to-try-at-home.jpg') no-repeat center center; 
+            background-size: cover; 
+            opacity: 0.4; 
+            z-index: 1; 
+        }
+        header h1, header p { position: relative; z-index: 2; }
+        header img { 
+            width: 100%; 
+            max-width: 800px; 
+            margin-top: 20px; 
+            border-radius: 15px; 
+            box-shadow: 0 15px 40px rgba(0,0,0,0.4); 
+        }
+        .cta-button { 
+            background: #e74c3c; 
+            color: white; 
+            padding: 15px 30px; 
+            border: none; 
+            border-radius: 25px; 
+            font-size: 18px; 
+            cursor: pointer; 
+            margin-top: 20px; 
+            transition: background 0.3s, transform 0.3s; 
+            position: relative; 
+            z-index: 2; 
+        }
+        .cta-button:hover { background: #c0392b; transform: scale(1.05); }
+        nav { 
+            background: #34495e; 
+            padding: 15px; 
+            text-align: center; 
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1); 
+            position: sticky; 
+            top: 0; 
+            z-index: 10; 
+        }
+        nav a { 
+            color: white; 
+            margin: 0 20px; 
+            text-decoration: none; 
+            font-weight: 600; 
+            transition: color 0.3s; 
+        }
+        nav a:hover { color: #e74c3c; }
+        section { 
+            padding: 50px 20px; 
+            max-width: 1200px; 
+            margin: 30px auto; 
+            background: white; 
+            border-radius: 20px; 
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1); 
+            margin-bottom: 40px; 
+            animation: fadeIn 1s ease-in; 
+            position: relative; 
+        }
+        #drink { background: linear-gradient(135deg, #74b9ff 0%, #0984e3 100%); color: white; }
+        #drink::before { 
+            content: ''; 
+            position: absolute; 
+            top: 0; 
+            left: 0; 
+            right: 0; 
+            bottom: 0; 
+            background:url('https://tse1.mm.bing.net/th/id/OIP.685prz3xDPQoCV6Ukw5q9AHaE8?rs=1&pid=ImgDetMain&o=7&rm=3') no-repeat center center;  
+            background-size: cover; 
+            opacity: 0.1; 
+            border-radius: 20px; 
+            z-index: 0; 
+        }
+        #indian { background: linear-gradient(135deg, #fdcb6e 0%, #e17055 100%); color: white; }
+        #indian::before { 
+            content: ''; 
+            position: absolute; 
+            top: 0; 
+            left: 0; 
+            right: 0; 
+            bottom: 0; 
+            background: url('https://tse4.mm.bing.net/th/id/OIP.4rtWNgC-MH6eSW9RKYhfkgHaF7?rs=1&pid=ImgDetMain&o=7&rm=3') no-repeat center center; 
+            background-size: cover; 
+            opacity: 0.1; 
+            border-radius: 20px; 
+            z-index: 0; 
+        }
+        #special { background: linear-gradient(135deg, #00b894 0%, #00cec9 100%); color: white; }
+        #special::before { 
+            content: ''; 
+            position: absolute; 
+            top: 0; 
+            left: 0; 
+            right: 0; 
+            bottom: 0; 
+            background: url('https://c8.alamy.com/comp/2PWT646/traditional-indian-food-thali-served-in-plate-top-view-stock-photo-thallus-food-culture-of-india-curry-meal-chapatti-2PWT646.jpg') no-repeat center center; 
+            background-size: cover; 
+            opacity: 0.1; 
+            border-radius: 20px; 
+            z-index: 0; 
+        }
+        #gallery, #reservation, #contact { background: white; color: #333; }
+        .menu-item { 
+            display: flex; 
+            align-items: center; 
+            margin: 25px 0; 
+            padding: 20px; 
+            border: 1px solid rgba(255,255,255,0.3); 
+            border-radius: 15px; 
+            transition: transform 0.3s, box-shadow 0.3s; 
+            background: rgba(255,255,255,0.1); 
+            position: relative; 
+            z-index: 1; 
+        }
+        .menu-item:hover { 
+            transform: translateY(-10px); 
+            box-shadow: 0 15px 40px rgba(0,0,0,0.3); 
+        }
+        .menu-item img { 
+            width: 120px; 
+            height: 120px; 
+            object-fit: cover; 
+            border-radius: 15px; 
+            margin-right: 25px; 
+        }
+        .menu-item div { flex: 1; }
+        .menu-item h3 { margin: 0; color: #fff; }
+        .menu-item p { margin: 5px 0; font-size: 14px; color: rgba(255,255,255,0.9); }
+        .price { font-weight: 700; color: #ffd700; font-size: 18px; }
+        h2 { 
+            color: inherit; 
+            text-align: center; 
+            margin-bottom: 40px; 
+            font-weight: 700; 
+            position: relative; 
+            z-index: 1; 
+        }
+        h2::after { 
+            content: ''; 
+            display: block; 
+            width: 50px; 
+            height: 3px; 
+            background: #fff; 
+            margin: 10px auto; 
+        }
+        .gallery { 
+            display: grid; 
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); 
+            gap: 20px; 
+            margin-top: 30px; 
+            position: relative; 
+            z-index: 1; 
+        }
+        .gallery img { 
+            width: 100%; 
+            height: 200px; 
+            object-fit: cover; 
+            border-radius: 15px; 
+            transition: transform 0.3s; 
+        }
+        .gallery img:hover { transform: scale(1.05); }
+        .testimonials { 
+            background: rgba(255,255,255,0.1); 
+            padding: 40px; 
+            border-radius: 15px; 
+            margin-top: 30px; 
+            position: relative; 
+            z-index: 1; 
+        }
+        .testimonial { 
+            text-align: center; 
+            margin: 20px 0; 
+            font-style: italic; 
+            color: rgba(255,255,255,0.9); 
+        }
+        .reservation-form, .contact-form { 
+            max-width: 600px; 
+            margin: 0 auto; 
+            display: grid; 
+            gap: 15px; 
+            position: relative; 
+            z-index: 1; 
+        }
+        .reservation-form input, .reservation-form textarea, .reservation-form button, .contact-form input, .contact-form textarea, .contact-form button { 
+            padding: 15px; 
+            border: 1px solid #ddd; 
+            border-radius: 10px; 
+            font-size: 16px; 
+        }
+        .reservation-form button, .contact-form button { 
+            background: #e74c3c; 
+            color: white; 
+            border: none; 
+            cursor: pointer; 
+            transition: background 0.3s; 
+        }
+        .reservation-form button:hover, .contact-form button:hover { background: #c0392b; }
+        .message { text-align: center; margin-top: 20px; color: #27ae60; font-weight: 600; }
+        footer { 
+            text-align: center; 
+            padding: 30px; 
+            background: #2c3e50; 
+            color: white; 
+            font-size: 14px; 
+        }
+        footer a { color: #e74c3c; text-decoration: none; margin: 0 10px; }
+        @media (max-width: 768px) { 
+            .menu-item { flex-direction: column; text-align: center; } 
+            nav a { display: block; margin: 10px 0; } 
+            .gallery { grid-template-columns: 1fr; } 
+        }
+    </style>
+</head>
+<body>
+    <body>
+    <header>
+        <h1><i class="fas fa-utensils"></i> Global Bites</h1>
+        <p>Indulge in exquisite flavors from the drink, India, and spical dish – where every bite tells a story of culinary excellence.</p>
+        <img src="https://images.ctfassets.net/3s5io6mnxfqz/6ZImCEzx6UuvuKaAiZEDDN/50479ee4a0902deb4eb1bab720ce248a/image1.jpg" alt=" Restaurant Interior">
+        <button class="cta-button" onclick="scrollToSection('reservation')">Reserve a Table</button>
+    </header>
+    
+    <nav>
+        <a href="#drink"><i class=""></i> Drink Menu</a>
+        <a href="#indian"><i class="fas fa-pepper-hot"></i> Indian Menu</a>
+        <a href="#special"><i class="fas fa-utensils"></i> Special Menu</a>
+        <a href="#gallery"><i class="fas fa-images"></i> Gallery</a>
+        <a href="#reservation"><i class="fas fa-calendar-check"></i> Reservation</a>
+        <a href="#contact"><i class="fas fa-envelope"></i> Contact</a>
+    </nav>
+    
+    <section id="drink">
+        <h2>Drink Menu</h2>
+        <p>Drinks can literally make or break the vibe,right?</p>
+        <div class="menu-item">
+            <img src="https://www.thedailymeal.com/img/gallery/the-inspiration-behind-the-shape-of-coca-colas-iconic-original-bottle/intro-1672949640.jpg" alt="coca">
+            <div>
+                <h3>Coca</h3>
+                <p>Fresh and cold.</p>
+                <span class="price">₹500</span>
+            </div>
+        </div>
+        <div class="menu-item">
+            <img src="https://tse3.mm.bing.net/th/id/OIP.vgtRBe4oZ_WvQv6jU_EW3QHaFE?rs=1&pid=ImgDetMain&o=7&rm=3" alt="Americano">
+            <div>
+                <h3>Americano coffee</h3>
+                <p>Hot,fresh and mind relaxing coffee.</p>
+                <span class="price">₹2,500</span>
+            </div>
+        </div>
+        <!-- Other menu items as before -->
+    </section>
+    
+    <section id="indian">
+        <h2>Indian Menu</h2>
+        <p>Experience the vibrant spices of India with our authentic dishes, crafted using traditional recipes and the finest ingredients. Perfect for spice lovers.</p>
+        <div class="menu-item">
+            <img src="https://th.bing.com/th/id/OIP.09-sfInKRgM6joO2RknNZQHaFq?o=7rm=3&rs=1&pid=ImgDetMain&o=7&rm=3" alt="Rajma Chawal">
+            <div>
+                <h3>Rajma chawal</h3>
+                <p>Quick rajma chawal.</p>
+                <span class="price">₹1,250</span>
+            </div>
+        </div>
+        <div class="menu-item">
+            <img src="https://tse4.mm.bing.net/th/id/OIP.ilRLaJYZ-EGwMWCYnikAeAHaEo?w=2880&h=1800&rs=1&pid=ImgDetMain&o=7&rm=3" alt="Baati Chokha">
+            <div>
+                <h3>Baati Chokha</h3>
+                <p>Bihar's famous dish.</p>
+                <span class="price">₹1,500</span>
+            </div>
+        </div>
+        <!-- Other menu items as before -->
+    </section>
+    
+    <section id="special">
+        <h2>Special Menu</h2>
+        <p>Dive into the bold and balanced flavors, featuring fermented delights and sizzling grills. Our dishes celebrate tradition with a modern twist.</p>
+        <div class="menu-item">
+            <img src="https://res.cloudinary.com/jerrick/image/upload/v1676726625/63f0d161569337001d920901.jpg" alt="Dosa">
+            <div>
+                <h3>Dosa</h3>
+                <p>Spicy and masala dosa.</p>
+                <span class="price">₹1,170</span>
+            </div>
+        </div>
+        <div class="menu-item">
+            <img src="https://static.vecteezy.com/system/resources/previews/027/905/426/non_2x/gourmet-lunch-fresh-meat-grilled-vegetable-homemade-sauce-savory-appetizer-generated-by-ai-free-photo.jpg" alt="Manchurian">
+            <div>
+                <h3>Manchurian</h3>
+                <p>Hot and spicy.</p>
+                <span class="price">₹1,000</span>
+            </div>
+        </div>
+        <!-- Other menu items as before -->
+    </section>
+    
+    <section id="gallery">
+        <h2>Gallery</h2>
+        <p>Take a visual journey through our culinary world. From sizzling grills to aromatic spices, these images capture the essence of Global Bites.</p>
+        <div class="gallery">
+            <img src="https://images.unsplash.com/photo-1551218808-94e220e084d2?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Korean Restaurant">
+            <img src="https://image.elle.se/drink-hallon-rom-7338214.jpg?imageId=7338214&width=1600&height=1072&compression=80" alt="Drinks Dish">
+            <img src="https://images.unsplash.com/photo-1585937421612-70a008356fbe?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Indian Curry">
+            <img src="https://img.freepik.com/premium-photo/top-view-vegetable-manchurian-with-gravy_641503-88234.jpg?w=2000" alt="Manchurian">
+            <img src="https://www.awesomecuisine.com/wp-content/uploads/2009/06/Plain-Dosa.jpg" alt="Dosa Dish">
+            <img src="https://static.toiimg.com/photo/87282159.cms" alt="indian">
+            <img src="https://www.pixelstalk.net/wp-content/uploads/2016/08/Pictures-HD-Food-Download.jpg" alt="Vegies">
+            <img src="https://images.pexels.com/photos/1099680/pexels-photo-1099680.jpeg?cs=srgb&dl=pexels-jane-doan-1099680.jpg&fm=jpg" alt="food">
+        </div>
+    </section>
+    
+    <section id="reservation">
+        <h2>Make a Reservation</h2>
+        <form class="reservation-form" action="/reserve" method="POST">
+            <input type="text" name="name" placeholder="Your Name" required>
+            <input type="email" name="email" placeholder="Your Email" required>
+            <input type="tel" name="phone" placeholder="Phone Number" required>
+            <input type="date" name="date" required>
+            <input type="time" name="time" required>
+            <input type="number" name="guests" placeholder="Number of Guests" min="1" required>
+            <textarea name="message" placeholder="Special Requests (optional)"></textarea>
+            <button>Reserve</button>
+            </form>
+     </section>
+          <section id="contact-form">
+            <h2>Contact us</h2>
+            <h3>Phone no.: <b> 8953484631</b></h3>
+            <h3>E-mail: <b>shuklasudha568@gmail.com</b></h3>
+            <p><b>Address:</b>Suriyawan Near Station, Bhadohi 221404</p>
+          </section>
+    <script>
+        function scrollToSection(id) {
+            document.getElementById(id).scrollIntoView({ behavior: 'smooth' });
+        }
+        
+        // Simple form feedback (for demo; backend handles actual submission)
+        document.querySelector('.reservation-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            document.getElementById('reservation-message').textContent = 'Reservation submitted! We\'ll confirm via email.';
+        });
+        
+        document.querySelector('.contact-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            document.getElementById('contact-message').textContent = 'Message sent! We\'ll get back to you soon.';
+        });
+    </script>
+</body>
+</html>
